@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#2d2a4a">
+  <title>Hotel Rápido</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game">
+
+    <!-- HUD -->
+    <header class="hud">
+      <div class="stat">🪙 <span id="coins">0</span></div>
+      <div class="stat">Nível <span id="level">1</span></div>
+      <div class="stat" id="lives" aria-label="Vidas">❤️❤️❤️</div>
+      <button class="icon-btn" id="soundBtn" aria-label="Som">🔊</button>
+    </header>
+
+    <!-- Cena da recepção -->
+    <main class="scene" id="scene">
+      <div class="sign">HOTEL</div>
+      <div class="window"></div>
+
+      <div class="receptionist">
+        <div class="head"></div>
+        <div class="body"><span class="tag">Recepção</span></div>
+      </div>
+      <div class="counter"></div>
+
+      <div class="queue" id="queue"></div>
+      <div class="customer hidden" id="customer"></div>
+
+      <div class="toast" id="toast"></div>
+    </main>
+
+    <!-- Itens para atender -->
+    <section class="items" id="items"></section>
+
+    <!-- Tela inicial -->
+    <div class="overlay" id="startScreen">
+      <div class="card">
+        <h1>🛎️ Hotel Rápido</h1>
+        <p>Veja o pedido no balão do cliente e toque no item certo antes que a paciência acabe!</p>
+        <ul>
+          <li>✅ Acerte rápido para ganhar mais moedas</li>
+          <li>🔥 Acertos seguidos criam combo</li>
+          <li>😡 Se 3 clientes saírem bravos, fim de jogo</li>
+        </ul>
+        <p class="small">Dica: no computador, use as teclas 1 a 6.</p>
+        <button class="play-btn" id="startBtn">Jogar</button>
+        <p class="best">Recorde: <b id="bestStart">0</b> 🪙</p>
+      </div>
+    </div>
+
+    <!-- Fim de jogo -->
+    <div class="overlay hidden" id="gameOverScreen">
+      <div class="card">
+        <h1>Fim de expediente!</h1>
+        <div class="result">
+          <div><span id="finalCoins">0</span><small>moedas</small></div>
+          <div><span id="finalServed">0</span><small>atendidos</small></div>
+          <div><span id="finalLevel">1</span><small>nível</small></div>
+        </div>
+        <p class="best" id="newRecord"></p>
+        <p class="best">Recorde: <b id="bestEnd">0</b> 🪙</p>
+        <button class="play-btn" id="restartBtn">Jogar de novo</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
